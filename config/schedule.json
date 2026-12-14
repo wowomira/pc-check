@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "dailySecurityTask": {
+    "taskName": "PcCheck-DailySecurityDrift",
+    "description": "每日低噪只读安全漂移巡检（经 AI 安全总监门禁研判后才告警）",
+    "time": "21:30",
+    "module": "security",
+    "mode": "diff",
+    "runTriage": true,
+    "notifyOnAlert": true
+  },
+  "weeklyFullTask": {
+    "taskName": "PcCheck-WeeklyFullAudit",
+    "description": "每周日全维度 6 模块只读体检",
+    "dayOfWeek": "Sunday",
+    "time": "20:00",
+    "module": "all",
+    "mode": "diff",
+    "runTriage": true,
+    "notifyOnAlert": true
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "module": "startup",
+  "display": {
+    "maxScheduledTasks": 60,
+    "maxNonSystemServices": 60,
+    "maxUnsignedDrivers": 40,
+    "maxCommandLineLength": 220
+  },
+  "suspiciousCommandPatterns": [
+    "(?i)(powershell|pwsh).*(-enc|-encodedcommand|-w\\s+hidden|downloadstring|iex|bypass)",
+    "(?i)(mshta|certutil|wscript|cscript|regsvr32|rundll32).*(http://|https://|\\\\temp\\\\|\\\\public\\\\|appdata)",
+    "(?i)cmd(\\.exe)?\\s+/c.*(http|powershell|curl|bitsadmin|temp)"
+  ],
+  "knownSafeWinlogonShell": [
+    "explorer.exe"
+  ],
+  "knownSafeUserinitContains": "userinit.exe",
+  "sanitization": {
+    "maskUserProfile": true,
+    "maskComputerName": false,
+    "redactPlaceholder": "[REDACTED]",
+    "secretParamNames": [
+      "token",
+      "api_key",
+      "apikey",
+      "secret",
+      "password",
+      "pwd",
+      "cookie",
+      "authorization"
+    ]
+  }
+}

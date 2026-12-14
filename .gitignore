@@ -1,0 +1,28 @@
+# 原始采集快照与聚合异常包（体积较大且含运行时明细，默认不入库）
+snapshots/*.json
+snapshots/*.csv
+
+# 本机实测体检报告（含本机软件路径、端口与安全态势明细，仅留本机不入库）
+reports/*.md
+
+# 本机黄金基线与待定夺队列（含本机指纹，仅留本地）
+baselines/
+state/
+
+# 私有密钥配置（严禁入库）
+.env
+
+# 可选钉钉 Stream 桥的隔离虚拟环境与缓存
+bridge/.venv/
+bridge/__pycache__/
+**/__pycache__/
+
+# 合并收编的历史 C 盘体检与未脱敏原始扫描数据（仅本机只读参考，严禁入库）
+legacy/c-drive-cleanup/
+
+# 临时与系统文件
+*.tmp
+*.log
+*.bak
+.DS_Store
+Thumbs.db

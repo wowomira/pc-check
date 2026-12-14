@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "module": "disk",
+  "thresholds": {
+    "systemDriveFreeWarnGB": 35,
+    "systemDriveFreeCritGB": 20,
+    "otherDriveFreeWarnPct": 15,
+    "otherDriveFreeCritPct": 8,
+    "hotspotWarnGB": 3.0,
+    "dumpWarnGB": 1.0
+  },
+  "hotspots": [
+    { "name": "用户临时目录 (Temp)", "path": "%LOCALAPPDATA%\\Temp", "tier": "actionable_now", "note": "先关闭正在使用的程序，优先通过 Windows 设置→系统→存储→临时文件核对后清理。" },
+    { "name": "内核实时转储 (LiveKernelReports)", "path": "%SystemRoot%\\LiveKernelReports", "tier": "actionable_now", "note": "无近期蓝屏/驱动排查需求时，通过 Windows 存储临时文件或磁盘清理移除，勿直接手删系统目录。" },
+    { "name": "应用崩溃转储 (CrashDumps)", "path": "%LOCALAPPDATA%\\CrashDumps", "tier": "actionable_now", "note": "近期无程序闪退排查需求时可清理。" },
+    { "name": "NVIDIA 着色器缓存 (DXCache)", "path": "%LOCALAPPDATA%\\NVIDIA\\DXCache", "tier": "long_term", "note": "可重建缓存；清理后首次进游戏可能短暂重新编译着色器。" },
+    { "name": "NVIDIA 更新包缓存", "path": "%ProgramData%\\NVIDIA Corporation\\NVIDIA App\\UpdateFramework", "tier": "long_term", "note": "确认无驱动安装进行中后可清理旧安装包。" },
+    { "name": "npm 下载缓存", "path": "%LOCALAPPDATA%\\npm-cache", "tier": "long_term", "note": "使用 npm cache clean --force 管理，勿粗暴硬删。" },
+    { "name": "pnpm 存储缓存", "path": "%LOCALAPPDATA%\\pnpm-cache", "tier": "long_term", "note": "使用 pnpm store prune 清理悬空依赖。" },
+    { "name": "pip 下载缓存", "path": "%LOCALAPPDATA%\\pip", "tier": "long_term", "note": "使用 pip cache purge 清理。" },
+    { "name": "Gemini / Antigravity 本地缓存 (.gemini)", "path": "%USERPROFILE%\\.gemini", "tier": "investigate", "note": "含插件、模型缓存与会话脑图，迁移或清理前务必核对子目录。" },
+    { "name": "LM Studio 数据 (.lmstudio)", "path": "%USERPROFILE%\\.lmstudio", "tier": "investigate", "note": "常含本地模型与扩展，建议在应用内迁移至非系统盘。" },
+    { "name": "WSL 虚拟磁盘 (wsl)", "path": "%LOCALAPPDATA%\\wsl", "tier": "normal_keep", "note": "含 Linux 系统盘 ext4.vhdx，绝不可直接移动或删除，须用 wsl --export/--import 迁移。" },
+    { "name": "VS Code 用户配置与扩展", "path": "%APPDATA%\\Code", "tier": "investigate", "note": "含扩展与缓存，只清理 CachedData/Cache 切勿清空配置。" },
+    { "name": "微信/腾讯应用数据", "path": "%APPDATA%\\Tencent", "tier": "investigate", "note": "请在客户端内置存储管理中清理，避免丢聊天记录。" },
+    { "name": "钉钉应用数据", "path": "%APPDATA%\\DingTalk", "tier": "investigate", "note": "请在钉钉设置→存储空间中清理。" },
+    { "name": "用户级安装目录 (Programs)", "path": "%LOCALAPPDATA%\\Programs", "tier": "investigate", "note": "请通过「设置→应用→已安装的应用」卸载不需要的软件。" }
+  ],
+  "scanLimits": {
+    "maxFilesPerHotspot": 35000
+  },
+  "sanitization": {
+    "maskUserProfile": true,
+    "maskComputerName": false,
+    "redactPlaceholder": "[REDACTED]",
+    "secretParamNames": ["token", "api_key", "secret", "password"]
+  }
+}

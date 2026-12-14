@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "module": "network",
+  "highRiskExposedPorts": [
+    { "port": 21, "name": "FTP", "note": "明文文件传输端口对外暴露" },
+    { "port": 22, "name": "SSH", "note": "确认是否为刻意开启的 OpenSSH 服务并有强认证" },
+    { "port": 23, "name": "Telnet", "note": "明文远程终端高危端口" },
+    { "port": 135, "name": "RPC", "note": "Windows RPC 端口，依赖防火墙隔离外网" },
+    { "port": 139, "name": "NetBIOS", "note": "局域网共享端口，不应暴露至公网" },
+    { "port": 445, "name": "SMB", "note": "文件共享高危攻击面，公用网络须由防火墙阻断" },
+    { "port": 1433, "name": "MSSQL", "note": "数据库端口对外监听" },
+    { "port": 3306, "name": "MySQL", "note": "数据库端口对外监听" },
+    { "port": 3389, "name": "RDP", "note": "远程桌面高危爆破面，非必要勿对公网开放" },
+    { "port": 5432, "name": "PostgreSQL", "note": "数据库端口对外监听" },
+    { "port": 5900, "name": "VNC", "note": "远程桌面端口对外暴露" },
+    { "port": 5985, "name": "WinRM-HTTP", "note": "远程管理端口对外暴露" },
+    { "port": 5986, "name": "WinRM-HTTPS", "note": "远程管理端口对外暴露" },
+    { "port": 6379, "name": "Redis", "note": "Redis 未授权访问高危端口，应仅监听 127.0.0.1" },
+    { "port": 27017, "name": "MongoDB", "note": "数据库端口对外监听" }
+  ],
+  "scriptNetworkProcesses": [
+    "powershell",
+    "pwsh",
+    "cmd",
+    "wscript",
+    "cscript",
+    "mshta",
+    "certutil",
+    "bitsadmin",
+    "rundll32",
+    "regsvr32"
+  ],
+  "standardOutboundPorts": [80, 443, 53, 853, 7890, 7897, 10808, 10809, 5222, 5228, 8080, 8443],
+  "display": {
+    "maxListeningRows": 50,
+    "maxEstablishedRows": 60,
+    "maxFirewallRules": 30
+  },
+  "sanitization": {
+    "maskUserProfile": true,
+    "maskComputerName": false,
+    "redactPlaceholder": "[REDACTED]",
+    "secretParamNames": ["token", "api_key", "secret", "password", "proxy-auth"]
+  }
+}

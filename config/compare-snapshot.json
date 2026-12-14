@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "module": "compare-snapshot",
+  "thresholds": {
+    "memory": {
+      "availableDropWarnGB": 2.0,
+      "availableDropCritGB": 4.0,
+      "commitPctRiseWarn": 10.0,
+      "commitPctRiseCrit": 20.0,
+      "familyCommitDeltaWarnMB": 512,
+      "topDeltaCount": 10
+    },
+    "disk": {
+      "freeDropWarnGB": 5.0,
+      "freeDropCritGB": 15.0,
+      "hotspotRiseWarnGB": 1.0,
+      "topDeltaCount": 10
+    },
+    "network": {
+      "establishedDeltaWarn": 40
+    }
+  },
+  "sanitization": {
+    "maskUserProfile": true,
+    "maskComputerName": false,
+    "redactPlaceholder": "[REDACTED]",
+    "secretParamNames": [
+      "token",
+      "access_token",
+      "api_key",
+      "apikey",
+      "secret",
+      "password",
+      "passwd",
+      "pwd",
+      "cookie",
+      "authorization",
+      "bearer",
+      "session"
+    ]
+  }
+}

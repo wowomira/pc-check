@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "module": "hardware",
+  "thresholds": {
+    "diskWearWarnPct": 75,
+    "diskWearCritPct": 90,
+    "diskTempWarnC": 55,
+    "diskTempCritC": 68,
+    "batteryHealthWarnPct": 80,
+    "batteryHealthCritPct": 65,
+    "uptimeWarnDays": 5,
+    "stabilityLookbackDays": 30,
+    "kernelPowerWarnCount": 2,
+    "diskErrorWarnCount": 3
+  },
+  "sanitization": {
+    "maskUserProfile": true,
+    "maskComputerName": false,
+    "redactPlaceholder": "[REDACTED]",
+    "secretParamNames": ["token", "api_key", "secret", "password"]
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "module": "memory",
+  "thresholds": {
+    "physicalUsageWarnPct": 70,
+    "physicalUsageCritPct": 85,
+    "commitUsageWarnPct": 75,
+    "commitUsageCritPct": 90,
+    "nonPagedPoolWarnGB": 1.2,
+    "nonPagedPoolCritGB": 2.5,
+    "pagedPoolWarnGB": 2.0,
+    "pagedPoolCritGB": 4.0,
+    "memoryCompressionWarnGB": 2.0,
+    "memoryCompressionCritGB": 4.0,
+    "highCommitRatioMultiplier": 2.0,
+    "highCommitMinMB": 512
+  },
+  "display": {
+    "topFamilies": 20,
+    "topProcesses": 25,
+    "topWebView2Hosts": 15,
+    "topSvchostEntries": 12,
+    "topDeepDivePerCategory": 12,
+    "maxCommandLineLength": 220
+  },
+  "sanitization": {
+    "maskUserProfile": true,
+    "maskComputerName": false,
+    "redactPlaceholder": "[REDACTED]",
+    "secretParamNames": [
+      "token",
+      "access_token",
+      "access-token",
+      "refresh_token",
+      "refresh-token",
+      "auth_token",
+      "auth-token",
+      "csrf_token",
+      "csrf-token",
+      "api_key",
+      "api-key",
+      "apikey",
+      "secret",
+      "client_secret",
+      "client-secret",
+      "password",
+      "passwd",
+      "pwd",
+      "cookie",
+      "authorization",
+      "bearer",
+      "session",
+      "session_id",
+      "session-id",
+      "x-api-key",
+      "proxy-auth",
+      "private_key",
+      "private-key"
+    ]
+  },
+  "processFamilies": [
+    {
+      "family": "Antigravity IDE 全家桶",
+      "processes": ["Antigravity", "language_server", "language_server_windows_x64"],
+      "tier": "actionable_now",
+      "category": "开发工具 / Electron + 语言服务",
+      "note": "含主界面、多渲染器进程、扩展宿主及后端语言服务；长时间多会话开启容易导致私有提交(Commit)显著膨胀，定期重开窗口或重启 IDE 可快速回收。"
+    },
+    {
+      "family": "Memory Compression (Windows 内存压缩)",
+      "processes": ["Memory Compression"],
+      "tier": "normal_keep",
+      "category": "Windows 系统机制",
+      "note": "系统把冷页面压缩留在内存中以减少磁盘换页；本身是省内存机制而非病毒或故障。其体积偏大反映的是上游应用提交内存过多，应治上游而非关闭它。"
+    },
+    {
+      "family": "WebView2 内嵌渲染器 (msedgewebview2)",
+      "processes": ["msedgewebview2"],
+      "tier": "long_term",
+      "category": "桌面应用内嵌 Chromium",
+      "note": "并非独立浏览器，而是被桌面小组件、代理工具、AI 扩展或办公软件拉起的 Chromium 内核实例；请结合上文「4.2 WebView2 宿主归属分布」定位源头应用（如不用 Win11 小组件可在任务栏设置关闭「小组件」）。"
+    },
+    {
+      "family": "微信全家桶 (Weixin / WeChatAppEx)",
+      "processes": ["Weixin", "WeChat", "WeChatAppEx", "WeChatPlayer", "WeChatUtility"],
+      "tier": "actionable_now",
+      "category": "即时通讯与小程序",
+      "note": "WeChatAppEx 承载内嵌浏览器、小程序、公众号文章和视频号缓存，关闭所有小程序/文章窗口或重启微信即可大幅回落。"
+    },
+    {
+      "family": "钉钉全家桶 (DingTalk / DingTalkDoc)",
+      "processes": ["DingTalk", "DingTalkDoc", "DingTalkUpdater"],
+      "tier": "actionable_now",
+      "category": "办公通讯与在线文档",
+      "note": "DingTalkDoc 对应钉钉内嵌文档标签页（Chromium 内核），不办公时可关闭多余文档页签或退出后台托盘。"
+    },
+    {
+      "family": "ChatGPT 桌面端",
+      "processes": ["ChatGPT"],
+      "tier": "actionable_now",
+      "category": "AI 桌面客户端",
+      "note": "多进程架构，长对话与常驻托盘容易吃掉 1 GB+ 内存；不用时完全退出托盘可立即可释放。"
+    },
+    {
+      "family": "Microsoft Edge 浏览器",
+      "processes": ["msedge"],
+      "tier": "actionable_now",
+      "category": "浏览器",
+      "note": "关闭闲置标签页并开启「效率模式 / 休眠标签页」可明显压低常驻占用。"
+    },
+    {
+      "family": "Google Chrome 浏览器",
+      "processes": ["chrome"],
+      "tier": "actionable_now",
+      "category": "浏览器",
+      "note": "可在设置→性能中开启「内存节省程序」，关闭长期闲置标签页。"
+    },
+    {
+      "family": "Java 运行时 (java / javaw)",
+      "processes": ["java", "javaw"],
+      "tier": "investigate",
+      "category": "JVM 后台或桌面应用",
+      "note": "JVM 会按 -Xmx 预留较大堆内存；请看上文「4.3 java / javaw 进程真实身份溯源」确认是哪个应用（如 Minecraft 游戏/启动器、IDE 插件、本地服务等），不用时建议关闭。"
+    },
+    {
+      "family": "Node.js 运行时 (node)",
+      "processes": ["node"],
+      "tier": "investigate",
+      "category": "MCP / 前端 / 工具脚本后端",
+      "note": "多为编辑器扩展、MCP Server、本地开发服务器或 CLI 工具子进程；请结合上文「4.4 node 进程明细」区分哪些属于当前会话必需、哪些是遗留孤儿进程。"
+    },
+    {
+      "family": "Windows 服务宿主 (svchost)",
+      "processes": ["svchost"],
+      "tier": "normal_keep",
+      "category": "Windows 核心服务",
+      "note": "Windows 11 在大内存机器上默认将系统服务拆分为独立 svchost 进程以提升稳定性，进程数多属正常；只需关注单个异常飙高（> 300 MB）的服务宿主。"
+    },
+    {
+      "family": "Windows Defender (MsMpEng)",
+      "processes": ["MsMpEng", "NisSrv", "SecurityHealthService"],
+      "tier": "normal_keep",
+      "category": "系统安全防护",
+      "note": "系统自带实时防病毒引擎，常规占 300~600 MB 属正常范围，不建议禁用。"
+    },
+    {
+      "family": "NVIDIA 覆盖层与后台服务",
+      "processes": ["NVIDIA Overlay", "nvcontainer", "NVDisplay.Container", "NVIDIA Share", "NVIDIA Web Helper"],
+      "tier": "long_term",
+      "category": "显卡驱动与游戏覆盖层",
+      "note": "驱动容器保留即可；若平时不录屏/不用游戏内浮层，可在 NVIDIA App 设置中关闭「NVIDIA 信息浮层 (Overlay)」以长期省下 300~500 MB。"
+    },
+    {
+      "family": "Windows 资源管理器 (explorer)",
+      "processes": ["explorer"],
+      "tier": "normal_keep",
+      "category": "系统桌面外壳",
+      "note": "桌面、任务栏与文件窗口外壳；长时间开机后若膨胀至 500 MB+，在任务管理器右键「重新启动」即可回落至 100 MB 左右。"
+    },
+    {
+      "family": "Codex / AI CLI 工具",
+      "processes": ["codex"],
+      "tier": "actionable_now",
+      "category": "AI 终端/代理进程",
+      "note": "按需运行；确认无活跃任务时可退出对应终端会话释放内存。"
+    },
+    {
+      "family": "Dawn Launcher (快速启动器)",
+      "processes": ["Dawn Launcher"],
+      "tier": "long_term",
+      "category": "桌面效率常驻工具",
+      "note": "基于 Electron/Web 技术栈的常驻启动器，多进程常驻约占 250~400 MB；按使用频率权衡是否开机自启。"
+    },
+    {
+      "family": "vivo 办公套件 / 互联控制 (vivocontrol)",
+      "processes": ["vivocontrol", "vivoOffice", "VivoSuite"],
+      "tier": "long_term",
+      "category": "跨设备互联常驻",
+      "note": "手机电脑互联后台组件；若非每天使用跨屏互联，建议取消开机自启、用时再开。"
+    },
+    {
+      "family": "Windows 桌面窗口管理器 (dwm)",
+      "processes": ["dwm"],
+      "tier": "normal_keep",
+      "category": "Windows 核心图形合成",
+      "note": "负责整个桌面窗口渲染与硬件加速合成的核心系统进程，严禁手动结束；若长时间开机后私有提交偏高（如 > 800 MB），可通过按 Win+Ctrl+Shift+B 重置显卡驱动或完整重启系统回收。"
+    },
+    {
+      "family": "Windows 安全与核心系统进程",
+      "processes": ["System", "Registry", "Secure System", "csrss", "lsass", "services", "wininit", "smss", "fontdrvhost", "SearchHost"],
+      "tier": "normal_keep",
+      "category": "Windows 核心系统",
+      "note": "操作系统内核、注册表、虚拟化安全隔离与搜索宿主核心进程，属正常系统底座，切勿强行关闭。"
+    },
+    {
+      "family": "Windows 小组件面板 (WidgetBoard)",
+      "processes": ["WidgetBoard", "Widgets"],
+      "tier": "long_term",
+      "category": "Windows 桌面小组件",
+      "note": "Win11 任务栏小组件宿主，常在后台拉起多组 WebView2 进程消耗 300~600 MB；若平时不用小组件，可在「设置→个性化→任务栏」关闭小组件开关长期省内存。"
+    }
+  ]
+}

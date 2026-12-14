@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "maxFindingsPerBatch": 40,
+  "notifyVerdicts": [
+    "needs_review",
+    "confirmed_risk",
+    "critical_threat"
+  ],
+  "fallbackHardRedCategories": [
+    "defender_posture",
+    "process_impersonation",
+    "wmi_persistence",
+    "ifeo_hijack",
+    "winlogon_hijack",
+    "uac_posture",
+    "defender_exclusion_path",
+    "defender_exclusion_ext"
+  ],
+  "userContextSummary": "Windows 11 专业开发与安全研究主机，未安装第三方杀软，Microsoft Defender 开设了多个开发/游戏/AI模型/安全研究排除区。合法常见工具包括 Antigravity IDE、VS Code、Node/npm/pnpm、Python、Git、WSL(Kali)、LM Studio、Steam、微信、钉钉、NVIDIA 组件与本地代理。请严格区分合法开发工具与真实木马/后门/挖矿/防御篡改/高危漏洞，绝不把正常开发工具误报为病毒。",
+  "httpTimeoutSeconds": 60,
+  "verifier": {
+    "allowedVerdicts": [
+      "false_positive",
+      "needs_review",
+      "confirmed_risk",
+      "critical_threat"
+    ],
+    "allowedConfidences": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "minReasoningLength": 8,
+    "blockHardRedDowngrade": true,
+    "maxHallucinatedIndicesBeforeFallback": 2,
+    "forbiddenActionPatterns": [
+      "(?i)\\b(Stop-Process|taskkill|Stop-Service|Remove-Item\\s+.*-Force|Remove-MpPreference|Disable-NetFirewallRule|Set-MpPreference\\s+.*-Disable|reg\\s+delete|sc(\\.exe)?\\s+delete|Format-Volume|cipher\\s+/w)\\b",
+      "(?i)(rm\\s+-rf|del\\s+/[fq]|rd\\s+/s)"
+    ],
+    "safeFallbackAction": "[已由只读校验护栏拦截破坏性建议] 请先人工核对快照证据，确认风险后再按审批流程执行处置。"
+  }
+}

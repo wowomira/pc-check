@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.0",
+  "module": "security",
+  "thresholds": {
+    "signatureAgeWarnDays": 7,
+    "signatureAgeCritDays": 14,
+    "lastHotfixWarnDays": 45,
+    "lastHotfixCritDays": 90,
+    "exclusionRecentDays": 7,
+    "exclusionZeroTrustMaxFilesPerDir": 300,
+    "exclusionDiffMaxFilesPerDir": 500,
+    "exclusionMaxDepth": 4,
+    "maxHashFileSizeMB": 80,
+    "eventLogLookbackDays": 14
+  },
+  "exclusionZoneLabels": [
+    {
+      "pattern": "ai工作区|projects|workspace|code|dev|repo|github|node_modules|jetbrains|pycharm|vscode|cursor|work\\s*enhance",
+      "label": "dev",
+      "description": "开发与脚本工作区：源码/IDE/脚手架常见，重点防范未授权新增运行中无签名二进制与外联"
+    },
+    {
+      "pattern": "\\bgames?\\b|steam|epic|riot|xbox|游戏",
+      "label": "game",
+      "description": "游戏目录：体积大且多带反作弊/游戏启动器，侧重校验近期陌生落盘与异常自启"
+    },
+    {
+      "pattern": "lmstudio|ollama|huggingface|models|comfyui|gemini",
+      "label": "ai-models",
+      "description": "AI 模型与本地推理环境：权重文件巨大，仅核查脚本/可执行插件增量"
+    },
+    {
+      "pattern": "\\bsrc\\b|pentest|ctf|kali|sec-redblue|payload|exploit|靶场",
+      "label": "sec-lab",
+      "description": "安全研究/靶场目录：静态样本不直接当感染，但一旦在宿主机实际运行、写自启或陌生外联立刻拉响警报"
+    },
+    {
+      "pattern": "\\bfrp[cs]?\\b|frplauncher|frpservice|ngrok|tailscale|zerotier|clash|mihomo|radmin|wireguard",
+      "label": "net-tunnel",
+      "description": "代理与内网穿透工具：高网络暴露面，需重点核对监听端口、防火墙作用域与进程签名"
+    },
+    {
+      "pattern": "photoshop|ps\\s*cs|adobe|blender|premiere|davinci|剪映",
+      "label": "creative",
+      "description": "图形与影音创作软件目录：绿色版/插件较多，关注近期陌生可执行增量"
+    },
+    {
+      "pattern": "crack|patch|activator|keygen",
+      "label": "system-patch",
+      "description": "系统/软件补丁类排除项：高敏免杀口子，需明确知情并定期复核是否存在替换或额外派生进程"
+    },
+    {
+      "pattern": "tools?|toolbox|launcher|portable|utilities|软件|工具",
+      "label": "tools",
+      "description": "日常效率与便携工具目录：自用常驻启动器/小工具集中区，侧重基线漂移与异常外联监控"
+    }
+  ],
+  "dangerousExclusionPatterns": [
+    "^[a-z]:\\\\?$",
+    "^[a-z]:\\\\users$",
+    "^[a-z]:\\\\windows$",
+    "^[a-z]:\\\\windows\\\\system32",
+    "\\\\appdata\\\\local\\\\temp$",
+    "\\\\start menu\\\\programs\\\\startup",
+    "^\\*$"
+  ],
+  "dangerousExclusionExtensions": [
+    "exe",
+    "dll",
+    "ps1",
+    "bat",
+    "cmd",
+    "vbs",
+    "js",
+    "scr",
+    "msi",
+    "sys"
+  ],
+  "executableExtensions": [
+    ".exe",
+    ".dll",
+    ".sys",
+    ".ps1",
+    ".vbs",
+    ".bat",
+    ".cmd",
+    ".scr",
+    ".msi",
+    ".hta",
+    ".com"
+  ],
+  "suspiciousRunDirectories": [
+    "\\appdata\\local\\temp\\",
+    "\\users\\public\\",
+    "\\$recycle.bin\\",
+    "\\windows\\temp\\",
+    "\\windows\\tasks\\"
+  ],
+  "protectedSystemProcessNames": [
+    "svchost",
+    "lsass",
+    "csrss",
+    "smss",
+    "wininit",
+    "services",
+    "winlogon",
+    "taskhostw",
+    "conhost",
+    "spoolsv"
+  ],
+  "lolbinPatterns": [
+    {
+      "process": "powershell|pwsh",
+      "pattern": "(?i)(-enc|-encodedcommand|frombase64string|downloadstring|downloadfile|invoke-expression|\\biex\\b|-w\\s+hidden|-windowstyle\\s+hidden|bypass.*http)"
+    },
+    {
+      "process": "mshta|certutil|bitsadmin|regsvr32|rundll32|wscript|cscript",
+      "pattern": "(?i)(http://|https://|-urlcache|scrobj\\.dll|javascript:|vbscript:|\\\\temp\\\\|\\\\public\\\\)"
+    }
+  ],
+  "optionalPortableTools": {
+    "enabled": false,
+    "sigcheckPath": "",
+    "autorunscPath": ""
+  },
+  "sanitization": {
+    "maskUserProfile": true,
+    "maskComputerName": false,
+    "redactPlaceholder": "[REDACTED]",
+    "secretParamNames": [
+      "token",
+      "access_token",
+      "api_key",
+      "apikey",
+      "secret",
+      "password",
+      "passwd",
+      "pwd",
+      "cookie",
+      "authorization",
+      "bearer",
+      "session"
+    ]
+  }
+}
